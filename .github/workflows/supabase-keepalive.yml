@@ -16,9 +16,9 @@ jobs:
         run: |
           set -euo pipefail
           path="/rest/v1/categories?select=id&limit=1" # categories has a public-read policy
-          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 \
+          code=$(curl -s -o body.txt -w '%{http_code}' --max-time 30 \
             -H "apikey: $SUPABASE_ANON_KEY" \
             -H "Authorization: Bearer $SUPABASE_ANON_KEY" \
             "${SUPABASE_URL%/}${path}")
-          echo "HTTP $code"
+          echo "HTTP $code"; head -c 300 body.txt; echo
           [ "$code" -ge 200 ] && [ "$code" -lt 300 ]
