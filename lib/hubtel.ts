@@ -10,7 +10,9 @@ import { createHash, timingSafeEqual } from "node:crypto";
  *   HUBTEL_MERCHANT_ACCOUNT                  your merchant account number
  *   HUBTEL_CALLBACK_SECRET                   long random string; part of the callback URL so only Hubtel's calls are accepted
  *   SUPABASE_SERVICE_ROLE_KEY                lets the callback record the payment (server only)
- *   NEXT_PUBLIC_HUBTEL_ENABLED=true          shows "Pay online" at checkout
+ *   NEXT_PUBLIC_SITE_URL                     your live address (used for the return / callback links)
+ *
+ * "Pay online" appears at checkout automatically once the four HUBTEL_* variables exist.
  */
 const API_BASE = process.env.HUBTEL_API_BASE ?? "https://payproxyapi.hubtel.com";
 
@@ -53,6 +55,17 @@ export async function initiateHubtelCheckout(i: CheckoutInput): Promise<{ checko
   }
   const id = pick(data, "checkoutId");
   return { checkoutUrl: url, checkoutId: typeof id === "string" ? id : undefined };
+}
+
+/** Builds the return/cancel/callback URLs for an order and opens a Hubtel checkout session. */
+export function startHubtelPayment(o: { orderNumber: string; email: string; total: number; origin: string }) {
+  const site = (process.env.NEXT_PUBLIC_SITE_URL ?? o.origin).replace(/\/$/, "");
+  const track = `${site}/track?number=${encodeURIComponent(o.orderNumber)}&email=${encodeURIComponent(o.email)}`;
+  return initiateHubtelCheckout({
+    reference: o.orderNumber, amount: o.total, description: `Agyapa Tiles order ${o.orderNumber}`,
+    callbackUrl: `${site}/api/payments/hubtel/callback?s=${encodeURIComponent(process.env.HUBTEL_CALLBACK_SECRET ?? "")}`,
+    returnUrl: `${track}&placed=1`, cancellationUrl: `${track}&cancelled=1`,
+  });
 }
 
 export interface HubtelCallback { reference: string; amount: number; success: boolean; transactionId?: string }

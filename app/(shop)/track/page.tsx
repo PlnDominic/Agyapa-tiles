@@ -4,6 +4,7 @@ import { OrderTimeline } from "@/components/shop/OrderTimeline";
 import { OrderSummary } from "@/components/shop/OrderSummary";
 import { Reveal } from "@/components/ui/motion";
 import { Button } from "@/components/ui/Button";
+import { PayOnline } from "@/components/shop/PayOnline";
 import { CheckIcon } from "@/components/ui/icons";
 import { dateTime } from "@/lib/format";
 import { STATUS_HELP, STATUS_LABEL } from "@/lib/types";
@@ -26,11 +27,11 @@ export default async function TrackPage({ searchParams }: { searchParams: Promis
         </Reveal>
       )}
 
-      {detail && sp.payfail && (
-        <p role="alert" className="mb-6 rounded-2xl bg-brand-50 px-5 py-4 text-sm font-medium text-brand-800">Your order is saved, but we couldn&rsquo;t open the online payment page. Please call us to complete payment.</p>
+      {detail && sp.cancelled && detail.order.payment_status !== "paid" && (
+        <p role="status" className="mb-6 rounded-2xl bg-steel-50 px-5 py-4 text-sm font-medium text-steel-700">Payment was cancelled. Your order is saved and unpaid.</p>
       )}
-      {detail && sp.cancelled && (
-        <p role="status" className="mb-6 rounded-2xl bg-steel-50 px-5 py-4 text-sm font-medium text-steel-700">Payment was cancelled. Your order is saved and unpaid. Call us if you&rsquo;d like to pay another way.</p>
+      {detail && detail.order.payment_method === "hubtel" && detail.order.payment_status === "unpaid" && detail.order.status !== "cancelled" && (
+        <div className="mb-6"><PayOnline number={detail.order.order_number} email={detail.order.email} watch={Boolean(sp.placed) && !sp.cancelled} /></div>
       )}
 
       {!(sp.placed && detail && !sp.cancelled) && (

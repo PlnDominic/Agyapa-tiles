@@ -67,7 +67,7 @@ components/ui       TileArt, motion primitives, buttons     supabase/         sc
 Checkout can offer **Pay online (Mobile Money or card)** through Hubtel's hosted checkout. The order is created first (unpaid), the customer is sent to Hubtel, and Hubtel calls `/api/payments/hubtel/callback`, which marks the order paid (and confirmed) only if the reference exists and the amount equals the order total.
 
 1. Run the latest `supabase/setup.sql` (adds the `hubtel` payment method and the `record_payment()` function, callable only with the service-role key).
-2. In Vercel → Settings → Environment Variables add: `HUBTEL_CLIENT_ID`, `HUBTEL_CLIENT_SECRET`, `HUBTEL_MERCHANT_ACCOUNT`, `HUBTEL_CALLBACK_SECRET` (a long random string, e.g. `openssl rand -hex 32`), `SUPABASE_SERVICE_ROLE_KEY` (Supabase → Settings → API; keep it secret) and `NEXT_PUBLIC_SITE_URL` (your live URL). Then add `NEXT_PUBLIC_HUBTEL_ENABLED=true` and redeploy; the option only appears once this is set.
+2. In Vercel → Settings → Environment Variables add: `HUBTEL_CLIENT_ID`, `HUBTEL_CLIENT_SECRET`, `HUBTEL_MERCHANT_ACCOUNT`, `HUBTEL_CALLBACK_SECRET` (a long random string, e.g. `openssl rand -hex 32`), `SUPABASE_SERVICE_ROLE_KEY` (Supabase → Settings → API; keep it secret) and `NEXT_PUBLIC_SITE_URL` (your live URL). Then redeploy. "Pay online" appears at checkout (pre-selected) automatically once the four `HUBTEL_*` variables exist.
 3. Make a small real test payment before going live.
 
 ## Next steps worth doing
