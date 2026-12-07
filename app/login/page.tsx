@@ -15,8 +15,10 @@ const ease = [0.28, 0.11, 0.32, 1] as const;
 
 function AuthForm() {
   const router = useRouter();
-  const next = useSearchParams().get("next");
-  const [mode, setMode] = useState<"in" | "up">("in");
+  const params = useSearchParams();
+  const next = params.get("next");
+  const presetEmail = params.get("email") ?? "";
+  const [mode, setMode] = useState<"in" | "up">(params.get("mode") === "up" ? "up" : "in");
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ type: "error" | "ok"; text: string } | null>(null);
 
@@ -28,7 +30,7 @@ function AuthForm() {
     const sb = createClient();
     try {
       if (mode === "up") {
-        const { data, error } = await sb.auth.signUp({ email, password, options: { data: { full_name: String(f.get("name")), phone: String(f.get("phone")) } } });
+        const { data, error } = await sb.auth.signUp({ email, password, options: { data: { full_name: String(f.get("name")), phone: String(f.get("phone")) }, emailRedirectTo: `${window.location.origin}${next && next.startsWith("/") && !next.startsWith("//") ? next : "/account"}` } });
         if (error) throw error;
         if (!data.session) { setMsg({ type: "ok", text: "Check your email to confirm your account, then sign in." }); setBusy(false); return; }
       } else {
@@ -68,7 +70,7 @@ function AuthForm() {
       <form onSubmit={submit} className="space-y-4">
         {mode === "up" && (<><div><label className="label" htmlFor="name">Full name</label><input id="name" name="name" required className="field" autoComplete="name" /></div>
           <div><label className="label" htmlFor="phone">Phone</label><input id="phone" name="phone" type="tel" className="field" autoComplete="tel" /></div></>)}
-        <div><label className="label" htmlFor="email">Email</label><input id="email" name="email" type="email" required className="field" autoComplete="email" /></div>
+        <div><label className="label" htmlFor="email">Email</label><input id="email" name="email" type="email" required defaultValue={presetEmail} className="field" autoComplete="email" /></div>
         <div><label className="label" htmlFor="password">Password</label><input id="password" name="password" type="password" required minLength={8} className="field" autoComplete={mode === "in" ? "current-password" : "new-password"} /></div>
         {msg && <p role="alert" className={`rounded-xl px-4 py-3 text-sm font-medium ${msg.type === "error" ? "bg-brand-50 text-brand-800" : "bg-green-50 text-green-800"}`}>{msg.text}</p>}
         <Button type="submit" size="lg" className="w-full" disabled={busy}>{busy ? "Please wait…" : mode === "in" ? "Sign in" : "Create account"}</Button>

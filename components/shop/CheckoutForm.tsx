@@ -3,32 +3,20 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import clsx from "clsx";
 import { useCart } from "@/components/shop/CartProvider";
 import { Thumb } from "@/components/shop/Thumb";
 import { Button, btn } from "@/components/ui/Button";
 import { LockIcon } from "@/components/ui/icons";
 import { money, unitLabel } from "@/lib/format";
-import { PAYMENT_LABEL, type PaymentMethod } from "@/lib/types";
 
 const regions = ["Greater Accra", "Ashanti", "Western", "Central", "Eastern", "Volta", "Northern", "Upper East", "Upper West", "Bono", "Bono East", "Ahafo", "Oti", "Savannah", "North East", "Western North"];
-const payInfo: Record<PaymentMethod, string> = {
-  cod: "Pay with cash or Mobile Money when your tiles arrive.",
-  momo: "We will send Mobile Money payment details once your order is confirmed.",
-  bank: "We will email our bank details once your order is confirmed.",
-  hubtel: "Pay securely now with Mobile Money or a bank card on Hubtel's payment page.",
-};
-const ORDER_METHODS = (Object.keys(PAYMENT_LABEL) as PaymentMethod[]);
-
 export function CheckoutForm({ hubtel: hubtelOn }: { hubtel: boolean }) {
   const router = useRouter();
   const { lines, subtotal, delivery, total, clear, ready } = useCart();
-  const [pay, setPay] = useState<PaymentMethod>(hubtelOn ? "hubtel" : "cod");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   // Set when the order was saved but Hubtel's payment page could not be opened.
   const [unpaid, setUnpaid] = useState<{ number: string; email: string } | null>(null);
-  const methods = ORDER_METHODS.filter((m) => m !== "hubtel" || hubtelOn);
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -40,7 +28,7 @@ export function CheckoutForm({ hubtel: hubtelOn }: { hubtel: boolean }) {
       const res = await fetch("/api/orders", {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          email: get("email"), full_name: get("name"), phone: get("phone"), payment_method: pay, notes: get("notes"),
+          email: get("email"), full_name: get("name"), phone: get("phone"), payment_method: "hubtel", notes: get("notes"),
           address: { line1: get("line1"), line2: get("line2"), city: get("city"), region: get("region"), landmark: get("landmark") },
           items: lines.map((l) => ({ product_id: l.productId, quantity: l.qty })),
         }),
@@ -121,15 +109,15 @@ export function CheckoutForm({ hubtel: hubtelOn }: { hubtel: boolean }) {
 
           <fieldset>
             <legend className="t-3 mb-4">Payment</legend>
-            <div className="grid gap-3">
-              {methods.map((m) => (
-                <label key={m} className={clsx("flex cursor-pointer items-start gap-4 rounded-2xl border p-5 transition-all", pay === m ? "border-brand-600 bg-brand-50/50 ring-2 ring-brand-600/20" : "border-steel-200 hover:border-steel-400")}>
-                  <input type="radio" name="pay" value={m} checked={pay === m} onChange={() => setPay(m)} className="mt-1 size-4 accent-[var(--color-brand-600)]" />
-                  <span><span className="block font-semibold">{PAYMENT_LABEL[m]}</span><span className="mt-0.5 block text-sm text-steel-600">{payInfo[m]}</span></span>
-                </label>
-              ))}
-            </div>
-          </fieldset>
+            {hubtelOn ? (
+              <div className="flex items-start gap-4 rounded-2xl border border-brand-600 bg-brand-50/50 p-5 ring-2 ring-brand-600/20">
+                <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-brand-600 text-white"><LockIcon width={11} height={11} /></span>
+                <span><span className="block font-semibold">Pay online with Mobile Money or card</span><span className="mt-0.5 block text-sm text-steel-600">You&rsquo;ll be taken to Hubtel&rsquo;s secure payment page to pay. A small processing fee is added by Hubtel. Your order is confirmed as soon as the payment goes through.</span></span>
+              </div>
+            ) : (
+              <p role="status" className="rounded-2xl bg-steel-50 px-5 py-4 text-sm text-steel-700">Online payment is being set up. Please check back shortly or call us to place your order.</p>
+            )}
+                    </fieldset>
         </div>
 
         <aside className="h-fit rounded-[32px] bg-steel-50 p-7 lg:sticky lg:top-[100px]">
@@ -149,7 +137,7 @@ export function CheckoutForm({ hubtel: hubtelOn }: { hubtel: boolean }) {
             <div className="flex justify-between pt-2 text-xl font-semibold tracking-tight"><dt>Total</dt><dd className="tabular-nums">{money(total)}</dd></div>
           </dl>
           {error && <p role="alert" className="mt-4 rounded-xl bg-brand-50 px-4 py-3 text-sm font-medium text-brand-800">{error}</p>}
-          <Button type="submit" size="lg" className="mt-6 w-full" disabled={busy || !ready}>{busy ? (pay === "hubtel" ? "Taking you to payment…" : "Placing order…") : pay === "hubtel" ? `Pay ${money(total)} online` : `Place order · ${money(total)}`}</Button>
+          <Button type="submit" size="lg" className="mt-6 w-full" disabled={busy || !ready || !hubtelOn}>{busy ? "Taking you to payment…" : `Pay ${money(total)} online`}</Button>
           <p className="mt-4 flex items-center justify-center gap-1.5 text-xs text-steel-500"><LockIcon width={14} height={14} />Prices are confirmed securely at checkout</p>
         </aside>
       </form>

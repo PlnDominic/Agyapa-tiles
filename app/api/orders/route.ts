@@ -7,7 +7,7 @@ const schema = z.object({
   email: z.string().trim().email("Please enter a valid email").max(200),
   full_name: z.string().trim().min(2, "Please enter your full name").max(120),
   phone: z.string().trim().min(7, "Please enter a valid phone number").max(30),
-  payment_method: z.enum(["cod", "momo", "bank", "hubtel"]),
+  payment_method: z.literal("hubtel"),
   notes: z.string().trim().max(500).optional(),
   address: z.object({
     line1: z.string().trim().min(3, "Please enter your street address").max(200),
@@ -24,10 +24,9 @@ export async function POST(req: Request) {
   try { json = await req.json(); } catch { return NextResponse.json({ error: "Invalid request" }, { status: 400 }); }
   const parsed = schema.safeParse(json);
   if (!parsed.success) return NextResponse.json({ error: parsed.error.issues[0]?.message ?? "Invalid details" }, { status: 400 });
-  if (parsed.data.payment_method === "hubtel" && !hubtelConfigured()) return NextResponse.json({ error: "Online payment is not available right now. Please choose another payment method." }, { status: 400 });
+  if (!hubtelConfigured()) return NextResponse.json({ error: "Online payment is not available right now. Please try again shortly or call us to place your order." }, { status: 400 });
   try {
     const result = await createOrder(parsed.data);
-    if (parsed.data.payment_method !== "hubtel") return NextResponse.json(result, { status: 201 });
 
     // Online payment: hand the customer to Hubtel's hosted checkout. The order already exists (unpaid) either way.
     try {

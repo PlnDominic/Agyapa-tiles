@@ -28,7 +28,7 @@ export default async function AccountPage() {
 
       <h2 className="t-3 mt-14">Your orders</h2>
       {orders.length === 0 ? (
-        <div className="mt-6 rounded-[32px] bg-steel-50 py-20 text-center"><p className="text-steel-600">You haven&rsquo;t placed an order yet.</p><Link href="/shop" className={btn("primary", "md", "mt-5")}>Start shopping</Link></div>
+        <div className="mt-6 rounded-[32px] bg-steel-50 py-20 text-center"><p className="text-steel-600">No orders in your account yet.</p><p className="mx-auto mt-2 max-w-sm text-sm text-steel-500">Placed an order as a guest? Open <Link href="/track" className="font-medium text-brand-600 hover:underline">Track order</Link>, enter your order number and email while signed in, and it will be added here.</p><Link href="/shop" className={btn("primary", "md", "mt-5")}>Start shopping</Link></div>
       ) : (
         <div className="mt-6 space-y-4">
           {orders.map((d) => (

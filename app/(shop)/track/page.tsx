@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
-import { trackOrder } from "@/lib/store";
+import Link from "next/link";
+import { getCurrentUser, trackOrder } from "@/lib/store";
+import { ClaimOrder } from "@/components/shop/ClaimOrder";
+import { btn } from "@/components/ui/Button";
 import { OrderTimeline } from "@/components/shop/OrderTimeline";
 import { OrderSummary } from "@/components/shop/OrderSummary";
 import { Reveal } from "@/components/ui/motion";
@@ -14,7 +17,8 @@ export const metadata: Metadata = { title: "Track your order" };
 export default async function TrackPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const sp = await searchParams;
   const number = sp.number?.trim(), email = sp.email?.trim();
-  const detail = number && email ? await trackOrder(number, email) : null;
+  const [detail, user] = await Promise.all([number && email ? trackOrder(number, email) : null, getCurrentUser()]);
+  const here = `/track?number=${encodeURIComponent(number ?? "")}&email=${encodeURIComponent(email ?? "")}`;
   const searched = Boolean(number && email);
 
   return (
@@ -40,6 +44,20 @@ export default async function TrackPage({ searchParams }: { searchParams: Promis
           <h1 className="t-1 mt-3">Where is my order?</h1>
           <p className="lead mt-4 max-w-xl">Enter your order number and the email you used at checkout.</p>
         </Reveal>
+      )}
+
+      {detail && !user && (
+        <div className="mb-6 rounded-3xl bg-steel-50 p-5 sm:flex sm:items-center sm:justify-between sm:gap-6">
+          <div><p className="font-semibold">Keep track of this order in your account</p><p className="mt-1 text-sm text-steel-600">Sign in or create a free account with the same email to see all your orders and their progress in one place.</p></div>
+          <div className="mt-4 flex shrink-0 gap-2 sm:mt-0">
+            <Link href={`/login?next=${encodeURIComponent(here)}&email=${encodeURIComponent(detail.order.email)}&mode=up`} className={btn("primary", "sm")}>Create account</Link>
+            <Link href={`/login?next=${encodeURIComponent(here)}&email=${encodeURIComponent(detail.order.email)}`} className={btn("secondary", "sm")}>Sign in</Link>
+          </div>
+        </div>
+      )}
+      {detail && user && !detail.order.user_id && <ClaimOrder number={detail.order.order_number} email={detail.order.email} />}
+      {detail && user && detail.order.user_id === user.id && (
+        <p className="mb-6 text-sm text-steel-600">This order is in your account. <Link href="/account" className="font-semibold text-brand-600 hover:underline">View all my orders</Link></p>
       )}
 
       <form method="GET" className="mt-8 grid gap-3 rounded-[28px] bg-steel-50 p-4 sm:grid-cols-[1fr_1fr_auto]">
