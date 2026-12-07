@@ -1,0 +1,24 @@
+name: Supabase keep-alive
+
+on:
+  schedule:
+    - cron: "0 6 * * 1" # every Monday 06:00 UTC, well inside the 10-day pause window
+  workflow_dispatch: # manual "Run workflow" button for testing
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Query Supabase
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          set -euo pipefail
+          path="/rest/v1/categories?select=id&limit=1" # categories has a public-read policy
+          code=$(curl -s -o body.txt -w '%{http_code}' --max-time 30 \
+            -H "apikey: $SUPABASE_ANON_KEY" \
+            -H "Authorization: Bearer $SUPABASE_ANON_KEY" \
+            "${SUPABASE_URL%/}${path}")
+          echo "HTTP $code"; head -c 300 body.txt; echo
+          [ "$code" -ge 200 ] && [ "$code" -lt 300 ]
