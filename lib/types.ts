@@ -68,11 +68,12 @@ export const STATUS_HELP: Record<OrderStatus, string> = {
   cancelled: "This order was cancelled.",
 };
 
-export type PaymentMethod = "cod" | "momo" | "bank";
+export type PaymentMethod = "cod" | "momo" | "bank" | "hubtel";
 export const PAYMENT_LABEL: Record<PaymentMethod, string> = {
   cod: "Pay on delivery",
   momo: "Mobile Money",
   bank: "Bank transfer",
+  hubtel: "Pay online (Mobile Money or card)",
 };
 
 export interface Address {

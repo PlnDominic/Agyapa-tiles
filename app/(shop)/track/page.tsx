@@ -18,7 +18,7 @@ export default async function TrackPage({ searchParams }: { searchParams: Promis
 
   return (
     <div className="container-narrow pb-10 pt-14 md:pt-20">
-      {sp.placed && detail && (
+      {sp.placed && detail && !sp.cancelled && (
         <Reveal className="mb-10 rounded-[32px] bg-brand-600 p-8 text-center text-white md:p-12">
           <span className="mx-auto grid size-14 place-items-center rounded-full bg-white/20"><CheckIcon width={28} height={28} /></span>
           <h1 className="t-1 mt-5">Thank you, {detail.order.full_name.split(" ")[0]}.</h1>
@@ -26,7 +26,14 @@ export default async function TrackPage({ searchParams }: { searchParams: Promis
         </Reveal>
       )}
 
-      {!(sp.placed && detail) && (
+      {detail && sp.payfail && (
+        <p role="alert" className="mb-6 rounded-2xl bg-brand-50 px-5 py-4 text-sm font-medium text-brand-800">Your order is saved, but we couldn&rsquo;t open the online payment page. Please call us to complete payment.</p>
+      )}
+      {detail && sp.cancelled && (
+        <p role="status" className="mb-6 rounded-2xl bg-steel-50 px-5 py-4 text-sm font-medium text-steel-700">Payment was cancelled. Your order is saved and unpaid. Call us if you&rsquo;d like to pay another way.</p>
+      )}
+
+      {!(sp.placed && detail && !sp.cancelled) && (
         <Reveal>
           <p className="eyebrow">Order tracking</p>
           <h1 className="t-1 mt-3">Where is my order?</h1>

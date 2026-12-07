@@ -16,12 +16,15 @@ const payInfo: Record<PaymentMethod, string> = {
   cod: "Pay with cash or Mobile Money when your tiles arrive.",
   momo: "We will send Mobile Money payment details once your order is confirmed.",
   bank: "We will email our bank details once your order is confirmed.",
+  hubtel: "Pay securely now with Mobile Money or a bank card on Hubtel's payment page.",
 };
+const hubtelOn = process.env.NEXT_PUBLIC_HUBTEL_ENABLED === "true";
+const methods = (Object.keys(PAYMENT_LABEL) as PaymentMethod[]).filter((m) => m !== "hubtel" || hubtelOn);
 
 export default function CheckoutPage() {
   const router = useRouter();
   const { lines, subtotal, delivery, total, clear, ready } = useCart();
-  const [pay, setPay] = useState<PaymentMethod>("cod");
+  const [pay, setPay] = useState<PaymentMethod>(hubtelOn ? "hubtel" : "cod");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -43,6 +46,8 @@ export default function CheckoutPage() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? "Something went wrong. Please try again.");
       clear();
+      if (data.checkout_url) { window.location.href = data.checkout_url; return; } // Hubtel hosted payment page
+      if (data.payment_error) { router.push(`/track?number=${encodeURIComponent(data.order_number)}&email=${encodeURIComponent(get("email"))}&placed=1&payfail=1`); return; }
       router.push(`/track?number=${encodeURIComponent(data.order_number)}&email=${encodeURIComponent(get("email"))}&placed=1`);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong.");
@@ -87,7 +92,7 @@ export default function CheckoutPage() {
           <fieldset>
             <legend className="t-3 mb-4">Payment</legend>
             <div className="grid gap-3">
-              {(Object.keys(PAYMENT_LABEL) as PaymentMethod[]).map((m) => (
+              {methods.map((m) => (
                 <label key={m} className={clsx("flex cursor-pointer items-start gap-4 rounded-2xl border p-5 transition-all", pay === m ? "border-brand-600 bg-brand-50/50 ring-2 ring-brand-600/20" : "border-steel-200 hover:border-steel-400")}>
                   <input type="radio" name="pay" value={m} checked={pay === m} onChange={() => setPay(m)} className="mt-1 size-4 accent-[var(--color-brand-600)]" />
                   <span><span className="block font-semibold">{PAYMENT_LABEL[m]}</span><span className="mt-0.5 block text-sm text-steel-600">{payInfo[m]}</span></span>

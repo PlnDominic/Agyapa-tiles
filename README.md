@@ -62,9 +62,16 @@ components/ui       TileArt, motion primitives, buttons     supabase/         sc
 - Until real photos exist, each product shows a generated preview (tile surface or a simple icon for non-tiles).
 - **Photos:** Admin → Products → *Upload photos*. Name each file after the product code (e.g. `FGC66205G.jpg`) and drop in as many as you like; they attach automatically and replace the preview.
 
+## Hubtel online payments
+
+Checkout can offer **Pay online (Mobile Money or card)** through Hubtel's hosted checkout. The order is created first (unpaid), the customer is sent to Hubtel, and Hubtel calls `/api/payments/hubtel/callback`, which marks the order paid (and confirmed) only if the reference exists and the amount equals the order total.
+
+1. Run the latest `supabase/setup.sql` (adds the `hubtel` payment method and the `record_payment()` function, callable only with the service-role key).
+2. In Vercel → Settings → Environment Variables add: `HUBTEL_CLIENT_ID`, `HUBTEL_CLIENT_SECRET`, `HUBTEL_MERCHANT_ACCOUNT`, `HUBTEL_CALLBACK_SECRET` (a long random string, e.g. `openssl rand -hex 32`), `SUPABASE_SERVICE_ROLE_KEY` (Supabase → Settings → API; keep it secret) and `NEXT_PUBLIC_SITE_URL` (your live URL). Then add `NEXT_PUBLIC_HUBTEL_ENABLED=true` and redeploy; the option only appears once this is set.
+3. Make a small real test payment before going live.
+
 ## Next steps worth doing
 
-- **Online payments:** checkout currently supports pay-on-delivery, Mobile Money and bank transfer (admin marks orders paid). Add a gateway (e.g. Paystack / Flutterwave) by creating a payment session after `create_order` and flipping `payment_status` from its webhook.
 - **Transactional email** (order confirmation, status changes) via a Supabase Edge Function or Resend.
 - **Real product photography** and your actual contact details in `lib/config.ts`.
 - Rate-limit `/api/orders` (e.g. Upstash) before launch.
