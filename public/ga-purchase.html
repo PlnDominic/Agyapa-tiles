@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<title>Order confirmation</title>
+</head>
+<body>
+<!-- Loaded invisibly by the site to report a completed purchase to Google Analytics, then removed.
+     The order details arrive in the address fragment (#...), which is never sent to any server. -->
+<script>
+(function () {
+  try {
+    var d = JSON.parse(decodeURIComponent(location.hash.slice(1)));
+    if (!/^G-[A-Z0-9]{6,14}$/.test(d.id)) return;
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    // Everything this frame sends (including Google's automatic events) is reported under a clean address and referrer,
+    // never the real order-tracking page, whose address contains the customer's email.
+    gtag('config', d.id, { send_page_view: false, page_location: d.event.page_location, page_title: d.event.page_title, page_referrer: d.event.page_referrer });
+    d.event.event_timeout = 4000;
+    d.event.event_callback = function () { try { window.frameElement && window.frameElement.remove(); } catch (e) {} };
+    gtag('event', 'purchase', d.event);
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + d.id;
+    document.head.appendChild(s);
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

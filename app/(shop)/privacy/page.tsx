@@ -57,7 +57,7 @@ export default async function PrivacyPage() {
       <P>
         We also use Google Tag Manager, which loads measurement tools that we set up, such as Google Analytics, to count visits and see which pages and products are popular.
         These tools use cookies and may send information such as the pages you view, your device and your approximate location to Google.
-        We do not load them on our checkout, order-tracking, account and sign-in pages. See <a className="font-medium text-brand-600 hover:underline" href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">how Google uses information from sites that use its services</a>.
+        We do not load them on our checkout, order-tracking, account and sign-in pages. When a payment is confirmed, we record the sale in Google Analytics (order number, items and amount only, never your name, email, phone number or address). See <a className="font-medium text-brand-600 hover:underline" href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">how Google uses information from sites that use its services</a>.
       </P>
 
       <H>Who we share it with</H>

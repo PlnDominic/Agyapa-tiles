@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getCurrentUser, trackOrder } from "@/lib/store";
 import { ClaimOrder } from "@/components/shop/ClaimOrder";
+import { PurchaseEvent } from "@/components/seo/PurchaseEvent";
 import { btn } from "@/components/ui/Button";
 import { REVIEW_URL } from "@/lib/config";
 import { OrderTimeline } from "@/components/shop/OrderTimeline";
@@ -55,6 +56,12 @@ export default async function TrackPage({ searchParams }: { searchParams: Promis
             <Link href={`/login?next=${encodeURIComponent(here)}&email=${encodeURIComponent(detail.order.email)}`} className={btn("secondary", "sm")}>Sign in</Link>
           </div>
         </div>
+      )}
+      {detail && sp.placed && !sp.cancelled && detail.order.payment_status === "paid" && (
+        <PurchaseEvent createdAt={detail.order.created_at} order={{
+          orderNumber: detail.order.order_number, total: detail.order.total, shipping: detail.order.shipping_fee,
+          items: detail.items.map((i) => ({ sku: i.sku, name: i.name, price: i.unit_price, quantity: i.quantity })),
+        }} />
       )}
       {detail && user && !detail.order.user_id && <ClaimOrder number={detail.order.order_number} email={detail.order.email} />}
       {detail && detail.order.status === "delivered" && REVIEW_URL && (

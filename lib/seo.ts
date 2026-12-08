@@ -7,7 +7,7 @@ export const SITE_URL = (
 export const abs = (path: string) => (/^https?:\/\//.test(path) ? path : `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`);
 
 /** Pages that should never be crawled or indexed (private, transactional or duplicate-content). */
-export const PRIVATE_PATHS = ["/admin", "/api", "/account", "/login", "/cart", "/checkout", "/track", "/auth"];
+export const PRIVATE_PATHS = ["/admin", "/api", "/account", "/login", "/cart", "/checkout", "/track", "/auth", "/ga-purchase.html"];
 
 /** Crawlers of AI assistants and answer engines. Allowed on public pages so the shop can be found and cited. */
 export const AI_CRAWLERS = [
