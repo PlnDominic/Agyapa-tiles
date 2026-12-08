@@ -16,6 +16,10 @@ export const metadata: Metadata = {
     images: [{ url: "/brand/hero-bg.jpg", width: 1672, height: 941, alt: "Agyapa Tiles" }],
   },
   twitter: { card: "summary_large_image", title: "Agyapa Tiles", description: "Floor, wall and bathroom tiles in Ghana. Pay online, delivered to you.", images: ["/brand/hero-bg.jpg"] },
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION || undefined,
+    other: process.env.NEXT_PUBLIC_BING_VERIFICATION ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_VERIFICATION } : undefined,
+  },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
 };
 

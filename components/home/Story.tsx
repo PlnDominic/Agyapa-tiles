@@ -31,8 +31,8 @@ export function Story({ products }: { products: Product[] }) {
             <div className="relative mt-5 min-h-[17rem]">
               <AnimatePresence mode="wait">
                 <motion.div key={active} initial={{ opacity: 0, y: 28, filter: "blur(8px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} exit={{ opacity: 0, y: -20, filter: "blur(6px)" }} transition={{ duration: 0.55, ease: [0.28, 0.11, 0.32, 1] }}>
-                  <p className="text-[clamp(4rem,10vw,7rem)] font-bold leading-none tracking-[-0.06em] text-steel-100">{steps[active].n}</p>
-                  <h2 className="t-1 -mt-3">{steps[active].title}</h2>
+                  <p className="text-sm font-semibold uppercase tracking-[0.14em] text-brand-600">Step {steps[active].n}</p>
+                  <h2 className="t-1 mt-3">{steps[active].title}</h2>
                   <p className="lead mt-5 max-w-md">{steps[active].body}</p>
                 </motion.div>
               </AnimatePresence>

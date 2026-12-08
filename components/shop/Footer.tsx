@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { NavLink as Link } from "@/components/ui/NavLink";
+import { REVIEW_URL } from "@/lib/config";
 import { telHref, type Settings } from "@/lib/settings";
 import { MapPinIcon, PhoneIcon } from "@/components/ui/icons";
 
@@ -27,13 +28,16 @@ export function Footer({ settings }: { settings: Settings }) {
               {c.links.map(([label, href]) => (
                 <li key={label}><Link href={href} className="text-sm text-steel-600 transition-colors hover:text-brand-600">{label}</Link></li>
               ))}
+              {c.title === "Support" && REVIEW_URL && (
+                <li><a href={REVIEW_URL} target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-brand-600 hover:underline">Review us on Google</a></li>
+              )}
             </ul>
           </div>
         ))}
       </div>
       <div className="border-t border-steel-200">
-        <div className="container-x flex flex-col gap-2 py-6 text-xs text-steel-500 sm:flex-row sm:justify-between">
-          <p>© {new Date().getFullYear()} {settings.store_name}. All rights reserved.</p>
+        <div className="container-x flex flex-col gap-2 py-6 text-xs text-steel-600 sm:flex-row sm:justify-between">
+          <p>© {new Date().getFullYear()} {settings.store_name}. We use Microsoft Clarity to understand how the site is used. All rights reserved.</p>
           <p>
             Developed By:{" "}
             <a href="https://www.ecstasytechnologies.com" target="_blank" rel="noopener noreferrer" className="font-medium text-steel-700 transition-colors hover:text-brand-600">Ecstasy Technologies</a>

@@ -78,6 +78,10 @@ Checkout can offer **Pay online (Mobile Money or card)** through Hubtel's hosted
 - Structured data (schema.org): LocalBusiness + WebSite on the home page, Product + Breadcrumb on product pages. Titles, descriptions, canonical links and social preview images are set per page.
 - Set `NEXT_PUBLIC_SITE_URL` to your real domain in Vercel so all addresses are correct. After launch, submit `/sitemap.xml` in Google Search Console and Bing Webmaster Tools.
 
+## Analytics, search tools & reviews
+
+All optional and switched on by Vercel environment variables (a redeploy is needed because `NEXT_PUBLIC_*` values are built into the site): `NEXT_PUBLIC_CLARITY_ID` (Microsoft Clarity; private pages are masked), `NEXT_PUBLIC_BING_VERIFICATION` and `NEXT_PUBLIC_GOOGLE_VERIFICATION` (search-tool ownership tags), `NEXT_PUBLIC_GOOGLE_REVIEW_URL` (adds "Review us on Google" in the footer and after delivery). The old `*.vercel.app` address redirects to `NEXT_PUBLIC_SITE_URL`.
+
 ## Accounts & order tracking
 
 Checkout is guest-friendly (online payment via Hubtel only). After paying, the customer lands on the tracking page for that order and is invited to create an account or sign in with the same email; once signed in, the order is added to their account automatically (`claim_order()`, which needs the order number and email to match). "My account" lists their orders. Guests can still look an order up with order number + email.

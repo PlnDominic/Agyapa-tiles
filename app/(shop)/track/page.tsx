@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getCurrentUser, trackOrder } from "@/lib/store";
 import { ClaimOrder } from "@/components/shop/ClaimOrder";
 import { btn } from "@/components/ui/Button";
+import { REVIEW_URL } from "@/lib/config";
 import { OrderTimeline } from "@/components/shop/OrderTimeline";
 import { OrderSummary } from "@/components/shop/OrderSummary";
 import { Reveal } from "@/components/ui/motion";
@@ -56,6 +57,12 @@ export default async function TrackPage({ searchParams }: { searchParams: Promis
         </div>
       )}
       {detail && user && !detail.order.user_id && <ClaimOrder number={detail.order.order_number} email={detail.order.email} />}
+      {detail && detail.order.status === "delivered" && REVIEW_URL && (
+        <div className="mb-6 rounded-3xl bg-brand-50 p-5 sm:flex sm:items-center sm:justify-between sm:gap-6">
+          <div><p className="font-semibold text-brand-800">Happy with your order?</p><p className="mt-1 text-sm text-brand-800/80">A quick Google review helps other customers find us. Thank you!</p></div>
+          <a href={REVIEW_URL} target="_blank" rel="noopener noreferrer" className={btn("primary", "sm", "mt-4 sm:mt-0")}>Leave a review</a>
+        </div>
+      )}
       {detail && user && detail.order.user_id === user.id && (
         <p className="mb-6 text-sm text-steel-600">This order is in your account. <Link href="/account" className="font-semibold text-brand-600 hover:underline">View all my orders</Link></p>
       )}

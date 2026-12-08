@@ -28,3 +28,6 @@ export const HOME_ONLY = process.env.NEXT_PUBLIC_HOME_ONLY === "true";
  * The admin still shows everything. Set NEXT_PUBLIC_SHOW_ALL_PRODUCTS=true to list the whole catalogue.
  */
 export const PHOTOS_ONLY = process.env.NEXT_PUBLIC_SHOW_ALL_PRODUCTS !== "true";
+
+/** Link customers to your Google review form (Google Business Profile → "Ask for reviews"). Hidden until set. */
+export const REVIEW_URL = process.env.NEXT_PUBLIC_GOOGLE_REVIEW_URL || "";
