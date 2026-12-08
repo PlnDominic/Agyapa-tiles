@@ -6,7 +6,7 @@ import { MapPinIcon, PhoneIcon } from "@/components/ui/icons";
 
 const cols = [
   { title: "Shop", links: [["All products", "/shop"], ["Polished tiles", "/shop?category=polished-tiles"], ["Rustic tiles", "/shop?category=rustic-tiles"], ["Wall tiles", "/shop?category=wall-tiles"], ["Toilets & basins", "/shop?category=toilets-basins"], ["Doors", "/shop?category=doors"]] },
-  { title: "Support", links: [["Track your order", "/track"], ["Delivery & returns", "/#delivery"], ["Tile calculator", "/#calculator"], ["Contact us", "/#contact"]] },
+  { title: "Support", links: [["Track your order", "/track"], ["Delivery & returns", "/#delivery"], ["Tile calculator", "/#calculator"], ["Contact us", "/#contact"], ["Privacy policy", "/privacy"]] },
   { title: "Account", links: [["Sign in", "/login"], ["My orders", "/account"], ["Your bag", "/cart"]] },
 ];
 
@@ -37,7 +37,7 @@ export function Footer({ settings }: { settings: Settings }) {
       </div>
       <div className="border-t border-steel-200">
         <div className="container-x flex flex-col gap-2 py-6 text-xs text-steel-600 sm:flex-row sm:justify-between">
-          <p>© {new Date().getFullYear()} {settings.store_name}. We use Microsoft Clarity to understand how the site is used. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} {settings.store_name}. We use Microsoft Clarity to understand how the site is used. <Link href="/privacy" className="font-medium text-steel-700 underline-offset-2 hover:text-brand-600 hover:underline">Privacy policy</Link>.</p>
           <p>
             Developed By:{" "}
             <a href="https://www.ecstasytechnologies.com" target="_blank" rel="noopener noreferrer" className="font-medium text-steel-700 transition-colors hover:text-brand-600">Ecstasy Technologies</a>
