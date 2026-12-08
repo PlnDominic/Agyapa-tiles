@@ -9,7 +9,7 @@ import { btn } from "@/components/ui/Button";
 import { dateShort, money } from "@/lib/format";
 import { STATUS_LABEL } from "@/lib/types";
 
-export const metadata: Metadata = { title: "My account" };
+export const metadata: Metadata = { title: "My account", robots: { index: false, follow: false } };
 
 export default async function AccountPage() {
   const user = await getCurrentUser();

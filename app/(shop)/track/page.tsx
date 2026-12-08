@@ -12,7 +12,7 @@ import { CheckIcon } from "@/components/ui/icons";
 import { dateTime } from "@/lib/format";
 import { STATUS_HELP, STATUS_LABEL } from "@/lib/types";
 
-export const metadata: Metadata = { title: "Track your order" };
+export const metadata: Metadata = { title: "Track your order", robots: { index: false, follow: false } };
 
 export default async function TrackPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const sp = await searchParams;

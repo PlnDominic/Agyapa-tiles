@@ -7,7 +7,17 @@ import { ShopToolbar } from "@/components/shop/ShopToolbar";
 import { Reveal } from "@/components/ui/motion";
 import { btn } from "@/components/ui/Button";
 
-export const metadata: Metadata = { title: "Shop tiles" };
+export async function generateMetadata({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }): Promise<Metadata> {
+  const sp = await searchParams;
+  const cat = sp.category ? (await getStoreCategories()).find((c) => c.slug === sp.category) : undefined;
+  const title = cat ? `${cat.name} in Ghana` : "Shop floor & wall tiles, bathroom ware and more";
+  const canonical = cat ? `/shop?category=${cat.slug}` : "/shop";
+  const filtered = Boolean(sp.q || sp.size || sp.finish || sp.sort || (sp.page && sp.page !== "1"));
+  return {
+    title, description: cat?.description ? `${cat.description} Browse prices and pay online at Agyapa Tiles.` : "Browse polished, rustic and wall tiles, toilets, basins, taps, doors and building supplies. Prices in GH₵, pay online, delivered across Ghana.",
+    alternates: { canonical }, ...(filtered ? { robots: { index: false, follow: true } } : {}),
+  };
+}
 
 export default async function ShopPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const sp = await searchParams;

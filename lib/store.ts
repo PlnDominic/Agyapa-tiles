@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { createClient } from "./supabase/server";
+import { createPublicClient } from "./supabase/public";
 import { isDemo, PHOTOS_ONLY } from "./config";
 import { cache } from "react";
 import { DEMO_CATEGORIES, DEMO_PRODUCTS } from "./demo-data";
@@ -508,4 +509,24 @@ export async function adminAttachImages(entries: { sku: string; url: string }[])
     if (data && data.length) matched += data.length; else unmatched.push(sku);
   }
   return { matched, unmatched };
+}
+
+/** Everything the sitemap needs, without touching cookies (so it can be cached). Honours the photos-only switch. */
+export async function getSitemapData(): Promise<{ products: { slug: string; updated: string }[]; categorySlugs: string[] }> {
+  type Row = { slug: string; created_at: string; image_url: string | null; category: { slug: string } | { slug: string }[] | null };
+  let rows: Row[] = [];
+  if (isDemo) {
+    rows = demo().products.filter((p) => p.active).map((p) => ({ slug: p.slug, created_at: p.created_at, image_url: p.image_url, category: p.category ? { slug: p.category.slug } : null }));
+  } else {
+    const sb = createPublicClient();
+    for (let from = 0; ; from += 1000) { // PostgREST returns at most 1000 rows per request
+      const { data } = await sb.from("products").select("slug, created_at, image_url, category:categories(slug)").eq("active", true).order("created_at").range(from, from + 999);
+      rows.push(...((data ?? []) as unknown as Row[]));
+      if (!data || data.length < 1000) break;
+    }
+  }
+  if (PHOTOS_ONLY) rows = rows.filter((r) => r.image_url);
+  const cats = new Set<string>();
+  for (const r of rows) { const c = Array.isArray(r.category) ? r.category[0] : r.category; if (c?.slug) cats.add(c.slug); }
+  return { products: rows.map((r) => ({ slug: r.slug, updated: r.created_at })), categorySlugs: [...cats] };
 }

@@ -70,6 +70,14 @@ Checkout can offer **Pay online (Mobile Money or card)** through Hubtel's hosted
 2. In Vercel → Settings → Environment Variables add: `HUBTEL_CLIENT_ID`, `HUBTEL_CLIENT_SECRET`, `HUBTEL_MERCHANT_ACCOUNT`, `HUBTEL_CALLBACK_SECRET` (a long random string, e.g. `openssl rand -hex 32`), `SUPABASE_SERVICE_ROLE_KEY` (Supabase → Settings → API; keep it secret) and `NEXT_PUBLIC_SITE_URL` (your live URL). Then redeploy. "Pay online" appears at checkout (pre-selected) automatically once the four `HUBTEL_*` variables exist.
 3. Make a small real test payment before going live.
 
+## SEO & AI search (GEO)
+
+- `/robots.txt` (app/robots.ts): public pages open to search engines and AI assistants (GPTBot, ClaudeBot, PerplexityBot, Google-Extended…); admin, checkout, account, login, tracking, cart and internal search results are blocked.
+- `/sitemap.xml` (app/sitemap.ts): home, shop, collections and every visible product; refreshed hourly.
+- `/llms.txt`: plain-text business summary for AI assistants, built from the store settings.
+- Structured data (schema.org): LocalBusiness + WebSite on the home page, Product + Breadcrumb on product pages. Titles, descriptions, canonical links and social preview images are set per page.
+- Set `NEXT_PUBLIC_SITE_URL` to your real domain in Vercel so all addresses are correct. After launch, submit `/sitemap.xml` in Google Search Console and Bing Webmaster Tools.
+
 ## Accounts & order tracking
 
 Checkout is guest-friendly (online payment via Hubtel only). After paying, the customer lands on the tracking page for that order and is invited to create an account or sign in with the same email; once signed in, the order is added to their account automatically (`claim_order()`, which needs the order number and email to match). "My account" lists their orders. Guests can still look an order up with order number + email.
