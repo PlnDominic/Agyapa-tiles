@@ -2,26 +2,49 @@
 
 import Script from "next/script";
 import { usePathname } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
-// Public project ID (it appears in the page source anyway). Override with NEXT_PUBLIC_CLARITY_ID; set it to "off" to disable.
+// Public IDs (they appear in the page source anyway). Override with env vars; set a value to "off" to disable.
 const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID ?? "zpw2km5sco";
-/** Pages that show personal details: Microsoft Clarity must not record their content. */
+const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID ?? "GTM-TPVM43KL";
+/** Pages that show personal details (names, addresses, emails in the address bar): no recording and no tag manager. */
 const SENSITIVE = ["/checkout", "/track", "/account", "/login"];
 
-/** Microsoft Clarity (session recordings + heatmaps). Loads only when NEXT_PUBLIC_CLARITY_ID is set. */
+declare global { interface Window { dataLayer?: unknown[] } }
+
+/**
+ * Microsoft Clarity (recordings + heatmaps) and Google Tag Manager (loads Google Analytics and other tags configured in GTM).
+ * Both load late so they don't slow the page, and neither runs on private pages.
+ */
 export function Analytics() {
   const path = usePathname();
+  const sensitive = SENSITIVE.some((p) => path.startsWith(p));
+  const [gtmAllowed, setGtmAllowed] = useState(false);
+
   useEffect(() => {
-    const sensitive = SENSITIVE.some((p) => path.startsWith(p));
     if (sensitive) document.body.setAttribute("data-clarity-mask", "true"); // Clarity masks everything inside
     else document.body.removeAttribute("data-clarity-mask");
-  }, [path]);
+    // Tell Tag Manager when a private page is open, so tags in the container can be blocked there.
+    (window.dataLayer = window.dataLayer || []).push({ event: "page_privacy", sensitive_page: sensitive });
+    // Load Tag Manager only once the visitor is on a public page (never as the very first page of a private one).
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (!sensitive) setGtmAllowed(true);
+  }, [path, sensitive]);
 
-  if (!CLARITY_ID || !/^[a-z0-9]{6,16}$/i.test(CLARITY_ID)) return null;
+  const clarity = CLARITY_ID && /^[a-z0-9]{6,16}$/i.test(CLARITY_ID) ? CLARITY_ID : null;
+  const gtm = GTM_ID && /^GTM-[A-Z0-9]{4,12}$/.test(GTM_ID) ? GTM_ID : null;
   return (
-    <Script id="ms-clarity" strategy="lazyOnload">
-      {`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","${CLARITY_ID}");`}
-    </Script>
+    <>
+      {clarity && (
+        <Script id="ms-clarity" strategy="lazyOnload">
+          {`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","${clarity}");`}
+        </Script>
+      )}
+      {gtm && gtmAllowed && (
+        <Script id="google-tag-manager" strategy="lazyOnload">
+          {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${gtm}');`}
+        </Script>
+      )}
+    </>
   );
 }

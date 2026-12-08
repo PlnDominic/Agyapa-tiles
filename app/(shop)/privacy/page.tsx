@@ -33,7 +33,7 @@ export default async function PrivacyPage() {
         <><b>When you place an order:</b> your name, email address, phone number, delivery address (street, town, region and landmark), any delivery notes, the items you ordered and the status of your order and payment.</>,
         <><b>If you create an account:</b> your name, phone number, email address and a password. Your password is stored in scrambled form by our sign-in provider, so we cannot see it.</>,
         <><b>When you pay:</b> payment is made on Hubtel&rsquo;s secure page. We never see or store your card number or Mobile Money PIN. Hubtel confirms to us whether the payment succeeded, the amount, a transaction reference and the mobile number used to pay.</>,
-        <><b>When you browse:</b> which pages you visit, clicks and scrolling, your device and browser type, and your approximate location (from your internet address). We collect this with Microsoft Clarity (see below).</>,
+        <><b>When you browse:</b> which pages you visit, clicks and scrolling, your device and browser type, and your approximate location (from your internet address). We collect this with Microsoft Clarity and Google tools (see below).</>,
         <><b>In your browser:</b> the items in your shopping bag are kept on your own device so they are still there when you return.</>,
       ]} />
 
@@ -47,12 +47,17 @@ export default async function PrivacyPage() {
         "To prevent fraud and abuse, and to meet our legal obligations.",
       ]} />
 
-      <H>Analytics: Microsoft Clarity</H>
+      <H>Analytics: Microsoft Clarity and Google</H>
       <P>
         We use Microsoft Clarity to see how visitors use our public pages, through anonymous session recordings and heatmaps. Clarity uses cookies and similar technology.
         We switch off the recording of what is shown on our checkout, order-tracking, account and sign-in pages, and the admin area is never recorded.
         You can read how Microsoft handles this data in the <a className="font-medium text-brand-600 hover:underline" href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener noreferrer">Microsoft Privacy Statement</a>.
         You can also block cookies in your browser settings; the site will still work.
+      </P>
+      <P>
+        We also use Google Tag Manager, which loads measurement tools that we set up, such as Google Analytics, to count visits and see which pages and products are popular.
+        These tools use cookies and may send information such as the pages you view, your device and your approximate location to Google.
+        We do not load them on our checkout, order-tracking, account and sign-in pages. See <a className="font-medium text-brand-600 hover:underline" href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">how Google uses information from sites that use its services</a>.
       </P>
 
       <H>Who we share it with</H>
@@ -61,7 +66,7 @@ export default async function PrivacyPage() {
         <><b>Hubtel</b>, to process your Mobile Money or card payment.</>,
         <><b>Supabase</b>, which hosts our database and handles sign-in.</>,
         <><b>Vercel</b>, which hosts the website.</>,
-        <><b>Microsoft</b>, for Clarity analytics.</>,
+        <><b>Microsoft</b>, for Clarity analytics, and <b>Google</b>, for Tag Manager and any Google analytics tools we switch on.</>,
         <><b>Our delivery staff or drivers</b>, who receive your name, phone number and delivery address so they can reach you.</>,
         <>Public authorities, where the law requires it.</>,
       ]} />
@@ -71,7 +76,7 @@ export default async function PrivacyPage() {
       <P>
         We keep order and payment records for as long as we need them to deal with your order, any returns or complaints, our accounting and the law.
         Account details are kept until you ask us to delete your account.
-        Analytics data is kept by Microsoft Clarity according to its own retention settings.
+        Analytics data is kept by Microsoft and Google according to their own retention settings.
       </P>
 
       <H>Your rights</H>
