@@ -64,6 +64,7 @@ export default async function PrivacyPage() {
       <P>We do not sell your personal information. We share it only with the people and services we need to run the shop:</P>
       <L items={[
         <><b>Hubtel</b>, to process your Mobile Money or card payment.</>,
+        <><b>Our email provider</b>, to send your order confirmation to the email address you gave us.</>,
         <><b>Supabase</b>, which hosts our database and handles sign-in.</>,
         <><b>Vercel</b>, which hosts the website.</>,
         <><b>Microsoft</b>, for Clarity analytics, and <b>Google</b>, for Tag Manager and any Google analytics tools we switch on.</>,

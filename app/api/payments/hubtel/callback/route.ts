@@ -1,6 +1,7 @@
-import { NextResponse } from "next/server";
+import { NextResponse, after } from "next/server";
 import { callbackSecretValid, parseHubtelCallback } from "@/lib/hubtel";
 import { createServiceClient } from "@/lib/supabase/admin";
+import { sendOrderConfirmation } from "@/lib/mailer";
 
 /**
  * Hubtel posts the payment result here. The URL carries a secret (?s=…) that only Hubtel was given.
@@ -28,6 +29,8 @@ export async function POST(req: Request) {
       const { data, error } = await createServiceClient().rpc("record_payment", { p_order_number: cb.reference, p_amount: cb.amount, p_reference: cb.transactionId ?? null });
       if (error) throw error;
       result = String(data); status = 200; reply = { ok: true, result };
+      // Only the first successful call returns "paid" (repeats are "already_paid"), so the email goes out once.
+      if (result === "paid" && cb) after(() => sendOrderConfirmation(cb.reference));
     } catch (e) {
       console.error("Hubtel callback error", e);
       result = "error"; status = 500; reply = { error: "Could not record payment" }; // Hubtel retries on non-2xx
