@@ -4,7 +4,8 @@ import Script from "next/script";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
-const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID;
+// Public project ID (it appears in the page source anyway). Override with NEXT_PUBLIC_CLARITY_ID; set it to "off" to disable.
+const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID ?? "zpw2km5sco";
 /** Pages that show personal details: Microsoft Clarity must not record their content. */
 const SENSITIVE = ["/checkout", "/track", "/account", "/login"];
 
