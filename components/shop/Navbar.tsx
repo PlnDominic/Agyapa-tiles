@@ -39,7 +39,7 @@ export function Navbar({ user }: { user: { name: string | null; admin: boolean }
       >
         <div className="container-x flex h-[60px] items-center justify-between gap-6">
           <Link href="/" className={clsx("flex items-center gap-2.5 transition-opacity duration-300", onHero && "pointer-events-none opacity-0")} aria-label="Agyapa Tiles home" onClick={() => setMenu(false)}>
-            <Image src="/brand/logo-mark.png" alt="" width={44} height={40} className="h-9 w-auto" priority />
+            <Image src="/brand/logo-mark.webp" alt="" width={44} height={40} className="h-9 w-auto" priority />
             <span className="whitespace-nowrap text-[0.9375rem] tracking-[-0.03em] sm:text-[1.0625rem]"><b className="font-extrabold">AGYAPA</b> <span className="font-light">TILES</span></span>
           </Link>
 

@@ -162,7 +162,7 @@ for raw, price, qty in rows:
     products.append(dict(name=name, slug=slug, sku=sku, cat=cat, price=price, stock=stock, unit=unit, size=(size + " cm") if size else None,
                          finish=finish, pat=pattern_for(name, cat, slug), c1=c1, c2=c2, cov=COVER.get(size, 0) if is_tile else 0,
                          desc=desc, active=active, feat=False))
-# real photos: any public/products/<SKU>.jpg attaches to the product with that SKU
+# real photos: any public/products/<SKU>.webp attaches to the product with that SKU
 PHOTO_DIR = "public/products"
 photos = {os.path.splitext(f)[0].upper(): f for f in os.listdir(PHOTO_DIR)} if os.path.isdir(PHOTO_DIR) else {}
 for p in products:

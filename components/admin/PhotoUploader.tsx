@@ -7,15 +7,15 @@ import { createClient } from "@/lib/supabase/client";
 
 const configured = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
 
-/** Downscale to max 1600px JPEG so a phone photo doesn't cost 8 MB of storage. */
+/** Downscale to max 1200px WebP so a phone photo doesn't cost 8 MB of storage or bandwidth. */
 async function shrink(file: File): Promise<Blob> {
   try {
     const bmp = await createImageBitmap(file);
-    const scale = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+    const scale = Math.min(1, 1200 / Math.max(bmp.width, bmp.height));
     const c = document.createElement("canvas");
     c.width = Math.round(bmp.width * scale); c.height = Math.round(bmp.height * scale);
     c.getContext("2d")!.drawImage(bmp, 0, 0, c.width, c.height);
-    return await new Promise((res, rej) => c.toBlob((b) => (b ? res(b) : rej()), "image/jpeg", 0.86));
+    return await new Promise((res, rej) => c.toBlob((b) => (b ? res(b) : rej()), "image/webp", 0.8));
   } catch { return file; }
 }
 
@@ -34,8 +34,8 @@ export function PhotoUploader() {
       const sku = f.name.replace(/\.[^.]+$/, "").trim();
       try {
         const blob = await shrink(f);
-        const path = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}-${sku.replace(/[^a-z0-9._-]+/gi, "-")}.jpg`;
-        const { error } = await sb.storage.from("product-images").upload(path, blob, { contentType: "image/jpeg", cacheControl: "31536000" });
+        const path = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}-${sku.replace(/[^a-z0-9._-]+/gi, "-")}.webp`;
+        const { error } = await sb.storage.from("product-images").upload(path, blob, { contentType: "image/webp", cacheControl: "31536000" });
         if (error) throw error;
         entries.push({ sku, url: sb.storage.from("product-images").getPublicUrl(path).data.publicUrl });
       } catch { failed.push(sku); }

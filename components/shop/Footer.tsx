@@ -15,7 +15,7 @@ export function Footer({ settings }: { settings: Settings }) {
     <footer id="contact" className="mt-32 border-t border-steel-100 bg-steel-50">
       <div className="container-x grid gap-14 py-20 md:grid-cols-[1.4fr_repeat(3,1fr)]">
         <div>
-          <Image src="/brand/logo-full.jpg" alt="Agyapa Tiles — we serve our customers best" width={260} height={167} className="h-auto w-56 mix-blend-multiply" />
+          <Image src="/brand/logo-full.webp" alt="Agyapa Tiles — we serve our customers best" width={260} height={167} className="h-auto w-56 mix-blend-multiply" />
           <ul className="mt-6 space-y-2 text-sm text-steel-600">
             <li className="flex items-center gap-2"><MapPinIcon width={16} height={16} className="text-brand-600" />{settings.address}</li>
             <li className="flex items-center gap-2"><PhoneIcon width={16} height={16} className="text-brand-600" /><a href={`tel:${telHref(settings.phone)}`} className="hover:text-brand-600">{settings.phone}</a></li>

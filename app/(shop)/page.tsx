@@ -27,7 +27,7 @@ export default async function Home() {
       {
         "@type": ["Store", "HomeAndConstructionBusiness"], "@id": `${SITE_URL}/#business`, name: settings.store_name, url: SITE_URL,
         slogan: "We serve our customers best", description: "Floor, wall and bathroom tiles, doors, taps and building supplies in Ghana, with online ordering and delivery.",
-        logo: abs("/brand/logo-full.jpg"), image: abs("/brand/hero-bg.jpg"), telephone: e164(settings.phone), ...(settings.email ? { email: settings.email } : {}),
+        logo: abs("/brand/logo-full.webp"), image: abs("/brand/hero-bg.jpg"), telephone: e164(settings.phone), ...(settings.email ? { email: settings.email } : {}),
         address: { "@type": "PostalAddress", streetAddress: settings.address, addressCountry: "GH" },
         areaServed: { "@type": "Country", name: "Ghana" }, currenciesAccepted: "GHS", paymentAccepted: "Mobile Money, Credit Card, Debit Card",
         hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(settings.address)}`,

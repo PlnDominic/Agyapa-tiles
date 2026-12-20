@@ -88,7 +88,7 @@ export default function LoginPage() {
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-black/30" />
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease }} className="relative flex h-full flex-col justify-between p-12 xl:p-16">
           <div className="flex items-center gap-4">
-            <Image src="/brand/logo-mark.png" alt="" width={110} height={100} priority className="h-14 w-auto" />
+            <Image src="/brand/logo-mark.webp" alt="" width={110} height={100} priority className="h-14 w-auto" />
             <span aria-hidden className="h-14 w-px bg-white/40" />
             <span className="leading-none"><span className="block text-3xl tracking-[-0.035em]"><b className="font-extrabold">AGYAPA</b> <span className="font-light">TILES</span></span>
               <span className="mt-2 block text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-white/70">We serve our customers best</span></span>
@@ -104,7 +104,7 @@ export default function LoginPage() {
       <main className="flex flex-col px-5 py-8 sm:px-10">
         <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center">
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease }}>
-            <Image src="/brand/logo-full.jpg" alt="Agyapa Tiles — we serve our customers best" width={260} height={167} priority className="mx-auto mb-8 h-auto w-44 mix-blend-multiply sm:w-52 lg:mx-0" />
+            <Image src="/brand/logo-full.webp" alt="Agyapa Tiles — we serve our customers best" width={260} height={167} priority className="mx-auto mb-8 h-auto w-44 mix-blend-multiply sm:w-52 lg:mx-0" />
             <h1 className="text-3xl font-bold tracking-[-0.04em] sm:text-4xl">Welcome back.</h1>
             <p className="mb-8 mt-2 text-steel-600">Sign in to manage orders and products, or to track your own orders.</p>
             <Suspense><AuthForm /></Suspense>

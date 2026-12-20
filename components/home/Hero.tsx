@@ -8,7 +8,7 @@ import { ArrowRight } from "@/components/ui/icons";
 import { HERO_BACKGROUND } from "@/lib/config";
 
 /**
- * Full-bleed hero. Drop your photo at public/brand/hero-bg.jpg (see lib/config.ts) and it appears
+ * Full-bleed hero. Drop your photo at public/brand/hero-bg.webp (see lib/config.ts) and it appears
  * automatically; until then a dark generated marble is shown.
  */
 export function Hero() {
@@ -29,7 +29,7 @@ export function Hero() {
       <motion.div style={{ y: contentY, opacity: contentOpacity }} className="relative z-10 flex h-full flex-col justify-center px-[clamp(20px,9.1vw,260px)] pt-[60px] md:justify-start md:pt-[13svh]">
         {/* Logo lockup */}
         <div className="anim-rise flex items-center gap-[clamp(14px,2.4vw,44px)]">
-          <Image src="/brand/logo-mark.png" alt="" width={160} height={145} priority className="h-[clamp(3.5rem,7.6vw,8.5rem)] w-auto" />
+          <Image src="/brand/logo-mark.webp" alt="" width={160} height={145} priority className="h-[clamp(3.5rem,7.6vw,8.5rem)] w-auto" />
           <span aria-hidden className="h-[clamp(3.5rem,7.6vw,8.5rem)] w-px bg-white/45" />
           <span className="leading-none">
             <span className="block text-[clamp(1.5rem,3vw,3.4rem)] tracking-[-0.035em]"><b className="font-extrabold">AGYAPA</b> <span className="font-light">TILES</span></span>

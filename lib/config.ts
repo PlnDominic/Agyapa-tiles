@@ -14,8 +14,8 @@ export const isSupabaseConfigured = Boolean(
 /** No Supabase credentials: the storefront falls back to the built-in sample catalogue. Admin and accounts are never available in this state. */
 export const isDemo = !isSupabaseConfigured;
 
-/** Hero background photo. Place your image at public/brand/hero-bg.jpg (landscape, ~2400px wide, dark works best). */
-export const HERO_BACKGROUND = "/brand/hero-bg.jpg";
+/** Hero background photo. Place your image at public/brand/hero-bg.webp (landscape, ~2400px wide, dark works best). */
+export const HERO_BACKGROUND = "/brand/hero-bg.webp";
 
 /**
  * Preview mode: while true, every link that leads away from the homepage is inert

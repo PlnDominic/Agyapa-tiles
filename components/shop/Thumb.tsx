@@ -10,9 +10,12 @@ export function Thumb({
   className?: string; alt: string; grout?: boolean; sizes?: string; priority?: boolean;
 }) {
   if (imageUrl) {
+    // Images are served as-is (no Vercel transformation): small slots use the pre-made 320px copy of our own product photos.
+    const px = /^(\d+)px$/.exec(sizes)?.[1];
+    const src = px && Number(px) <= 160 && imageUrl.startsWith("/products/") ? imageUrl.replace(/\.webp$/, "-sm.webp") : imageUrl;
     return (
       <div className={`relative overflow-hidden ${className}`}>
-        <Image src={imageUrl} alt={alt} fill sizes={sizes} className="object-cover" priority={priority} />
+        <Image src={src} alt={alt} fill sizes={sizes} className="object-cover" priority={priority} />
       </div>
     );
   }

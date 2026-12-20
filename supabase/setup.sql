@@ -511,3 +511,6 @@ end $$;
 revoke all on function public.claim_order(text, text) from public, anon;
 grant execute on function public.claim_order(text, text) to authenticated;
 
+
+-- 0009_webp_photos
+update public.products set image_url = regexp_replace(image_url, '^/products/(.+)\.jpg$', '/products/\1.webp') where image_url ~ '^/products/.+\.jpg$';

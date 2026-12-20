@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   description: "Agyapa Tiles sells polished, rustic and wall tiles, toilets, basins, taps, doors and building supplies in Ghana. Pay online with Mobile Money or card and get it delivered.",
   applicationName: "Agyapa Tiles",
   keywords: ["tiles Ghana", "floor tiles", "wall tiles", "polished tiles", "rustic tiles", "Twyford tiles", "bathroom fittings", "Bibiani", "Agyapa Tiles"],
-  icons: { icon: "/brand/logo-mark.png", apple: "/brand/logo-mark.png" },
+  icons: { icon: "/brand/logo-mark.webp", apple: "/brand/logo-mark.webp" },
   openGraph: {
     type: "website", siteName: "Agyapa Tiles", locale: "en_GH", title: "Agyapa Tiles | Floor, Wall & Bathroom Tiles in Ghana",
     description: "We serve our customers best. Browse tiles and building supplies and pay online with Mobile Money or card.",

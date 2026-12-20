@@ -46,7 +46,7 @@ export function AdminNav({ name }: { name: string }) {
       {/* ───────── Desktop sidebar ───────── */}
       <aside className="hidden border-r border-steel-100 bg-white lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-64 lg:shrink-0 lg:flex-col lg:gap-8 lg:px-5 lg:py-7">
         <Link href="/admin" className="flex items-center gap-2.5">
-          <Image src="/brand/logo-mark.png" alt="" width={44} height={40} className="h-8 w-auto" />
+          <Image src="/brand/logo-mark.webp" alt="" width={44} height={40} className="h-8 w-auto" />
           <span className="leading-tight"><b className="block text-[0.9375rem] font-extrabold tracking-[-0.03em]">AGYAPA</b><span className="text-[11px] font-medium uppercase tracking-[0.14em] text-steel-500">Admin</span></span>
         </Link>
         <nav className="flex flex-1 flex-col gap-1" aria-label="Admin">
@@ -67,7 +67,7 @@ export function AdminNav({ name }: { name: string }) {
       <header className="glass sticky top-0 z-40 border-b border-steel-100 lg:hidden">
         <div className="flex h-14 items-center justify-between gap-3 px-4 pt-[env(safe-area-inset-top)] box-content">
           <Link href="/admin" className="flex items-center gap-2.5" aria-label="Admin home">
-            <Image src="/brand/logo-mark.png" alt="" width={44} height={40} className="h-8 w-auto" />
+            <Image src="/brand/logo-mark.webp" alt="" width={44} height={40} className="h-8 w-auto" />
             <span aria-hidden className="h-5 w-px bg-steel-200" />
             <motion.span key={current} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="text-[1.0625rem] font-semibold tracking-[-0.025em]">{current}</motion.span>
           </Link>
